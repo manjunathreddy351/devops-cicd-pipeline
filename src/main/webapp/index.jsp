@@ -1,10 +1,10 @@
 
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
+<title>BANKAI STREAM | Movies & Series</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BANKAI STREAM | Watch Movies</title>
 
 <style>
 * {
@@ -20,20 +20,20 @@ body {
 }
 
 header {
+    background: #101010;
+    padding: 20px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 5%;
-    background: #080808;
     position: sticky;
     top: 0;
     z-index: 10;
 }
 
 .logo {
+    color: #e50914;
     font-size: 27px;
     font-weight: bold;
-    color: #e50914;
 }
 
 nav {
@@ -42,9 +42,8 @@ nav {
 }
 
 nav a {
-    color: white;
     text-decoration: none;
-    cursor: pointer;
+    color: white;
 }
 
 nav a:hover {
@@ -52,40 +51,39 @@ nav a:hover {
 }
 
 .search input {
-    padding: 11px;
+    padding: 12px;
     background: #222;
-    border: 1px solid #555;
     color: white;
+    border: 1px solid #555;
     border-radius: 5px;
 }
 
 .hero {
-    height: 520px;
-    padding: 120px 6%;
+    height: 500px;
+    padding: 130px 6%;
     background:
-    linear-gradient(90deg, #000 5%, transparent 100%),
-    linear-gradient(0deg, #080808, transparent 50%),
+    linear-gradient(90deg, #000 5%, transparent),
+    linear-gradient(0deg, #080808, transparent),
     url("https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg")
     center/cover;
 }
 
 .hero h1 {
-    font-size: 55px;
+    font-size: 50px;
     margin-bottom: 20px;
 }
 
 .hero p {
-    font-size: 18px;
+    font-size: 19px;
     margin-bottom: 25px;
 }
 
-.btn {
-    padding: 13px 28px;
+button {
+    padding: 13px 25px;
     border: none;
     border-radius: 5px;
-    font-weight: bold;
     cursor: pointer;
-    margin-right: 10px;
+    font-weight: bold;
 }
 
 .play {
@@ -99,7 +97,7 @@ nav a:hover {
 }
 
 .section {
-    padding: 25px 5%;
+    padding: 30px 5%;
 }
 
 .section h2 {
@@ -114,11 +112,11 @@ nav a:hover {
 
 .movie {
     cursor: pointer;
-    transition: .3s;
+    transition: 0.3s;
 }
 
 .movie:hover {
-    transform: scale(1.06);
+    transform: scale(1.05);
 }
 
 .movie img {
@@ -129,14 +127,14 @@ nav a:hover {
 }
 
 .movie h3 {
+    margin-top: 10px;
     font-size: 15px;
-    margin-top: 9px;
 }
 
 .movie p {
     color: #aaa;
-    font-size: 12px;
     margin-top: 5px;
+    font-size: 12px;
 }
 
 .modal {
@@ -149,7 +147,7 @@ nav a:hover {
     align-items: center;
 }
 
-.modal-box {
+.modal-content {
     background: #181818;
     padding: 30px;
     width: 350px;
@@ -158,28 +156,22 @@ nav a:hover {
     border-radius: 10px;
 }
 
-.modal-box img {
+.modal-content img {
     width: 180px;
     border-radius: 8px;
     margin: 15px;
 }
 
-.modal-box h2 {
-    margin: 10px;
-}
-
 .close {
     float: right;
-    background: none;
-    border: none;
+    background: transparent;
     color: white;
     font-size: 25px;
-    cursor: pointer;
 }
 
 footer {
-    text-align: center;
     padding: 35px;
+    text-align: center;
     color: #888;
     border-top: 1px solid #222;
 }
@@ -194,13 +186,8 @@ footer {
         gap: 12px;
     }
 
-    .hero {
-        height: 400px;
-        padding-top: 100px;
-    }
-
     .hero h1 {
-        font-size: 35px;
+        font-size: 32px;
     }
 }
 </style>
@@ -209,6 +196,7 @@ footer {
 <body>
 
 <header>
+
     <div class="logo">BANKAI STREAM</div>
 
     <nav>
@@ -222,151 +210,212 @@ footer {
         <input type="text" id="search"
         placeholder="Search movies..." onkeyup="searchMovies()">
     </div>
+
 </header>
 
 <section class="hero">
+
     <h1>Unlimited Entertainment.</h1>
-    <p>Movies, Series and Anime. All in one place.</p>
-    <button class="btn play" onclick="showFeatured()">▶ Play Now</button>
-    <button class="btn info" onclick="showFeatured()">More Info</button>
+
+    <p>Watch Movies, Web Series and Anime Anytime.</p>
+
+    <button class="play" onclick="showMovie('Interstellar')">
+        ▶ Play Now
+    </button>
+
+    <button class="info" onclick="showMovie('Interstellar')">
+        More Info
+    </button>
+
 </section>
 
 <section class="section" id="trending">
+
     <h2>🔥 Trending Now</h2>
-    <div class="movies" id="movieList"></div>
+
+    <div class="movies" id="trendingMovies"></div>
+
 </section>
 
 <section class="section" id="movies">
+
     <h2>🎬 Popular Movies</h2>
-    <div class="movies" id="popularList"></div>
+
+    <div class="movies" id="movieList"></div>
+
 </section>
 
 <section class="section" id="series">
+
     <h2>📺 Popular Series</h2>
+
     <div class="movies" id="seriesList"></div>
+
 </section>
 
-<div class="modal" id="modal">
-    <div class="modal-box">
+<div class="modal" id="movieModal">
+
+    <div class="modal-content">
+
         <button class="close" onclick="closeModal()">×</button>
-        <img id="modalImage" src="" alt="Movie poster">
-        <h2 id="modalTitle"></h2>
-        <p id="modalCategory"></p>
+
+        <img id="poster" src="" alt="Movie poster">
+
+        <h2 id="movieTitle"></h2>
+
+        <p id="movieCategory"></p>
+
         <br>
-        <button class="btn play" onclick="playMovie()">▶ Play</button>
+
+        <button class="play" onclick="playMovie()">
+            ▶ Watch Now
+        </button>
+
     </div>
+
 </div>
 
 <footer>
+
     <h2 class="logo">BANKAI STREAM</h2>
-    <p>Enjoy Movies. Enjoy Entertainment.</p>
-    <p>© 2026 BANKAI STREAM. All rights reserved.</p>
+
+    <p>Movies | Series | Anime</p>
+
+    <p>© 2026 BANKAI STREAM. All Rights Reserved.</p>
+
 </footer>
 
 <script>
 
 const movies = [
-    {
-        title: "Avengers Endgame",
-        category: "Action • 2019",
-        image: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"
-    },
-    {
-        title: "Interstellar",
-        category: "Sci-Fi • 2014",
-        image: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
-    },
-    {
-        title: "Inception",
-        category: "Thriller • 2010",
-        image: "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"
-    },
-    {
-        title: "Joker",
-        category: "Drama • 2019",
-        image: "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"
-    },
-    {
-        title: "The Dark Knight",
-        category: "Action • 2008",
-        image: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
-    },
-    {
-        title: "Avatar",
-        category: "Adventure • 2009",
-        image: "https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg"
-    }
+{
+title: "Interstellar",
+category: "Sci-Fi | 2014",
+image: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+},
+{
+title: "Avengers Endgame",
+category: "Action | 2019",
+image: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"
+},
+{
+title: "Inception",
+category: "Thriller | 2010",
+image: "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"
+},
+{
+title: "Joker",
+category: "Drama | 2019",
+image: "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"
+},
+{
+title: "The Dark Knight",
+category: "Action | 2008",
+image: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+},
+{
+title: "Avatar",
+category: "Adventure | 2009",
+image: "https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg"
+}
 ];
 
 const series = [
-    {
-        title: "Stranger Things",
-        category: "Sci-Fi • Series",
-        image: "https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg"
-    },
-    {
-        title: "Breaking Bad",
-        category: "Crime • Series",
-        image: "https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg"
-    },
-    {
-        title: "Wednesday",
-        category: "Mystery • Series",
-        image: "https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg"
-    },
-    {
-        title: "The Witcher",
-        category: "Fantasy • Series",
-        image: "https://image.tmdb.org/t/p/w500/7vjaCdMw15FEbXyLQTVa04URsPm.jpg"
-    }
+{
+title: "Stranger Things",
+category: "Sci-Fi | Series",
+image: "https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg"
+},
+{
+title: "Breaking Bad",
+category: "Crime | Series",
+image: "https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg"
+},
+{
+title: "Wednesday",
+category: "Mystery | Series",
+image: "https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg"
+},
+{
+title: "The Witcher",
+category: "Fantasy | Series",
+image: "https://image.tmdb.org/t/p/w500/7vjaCdMw15FEbXyLQTVa04URsPm.jpg"
+}
 ];
 
-function createMovies(list, container) {
-    const element = document.getElementById(container);
-    element.innerHTML = "";
+let selectedMovie = null;
+
+function displayMovies(list, elementId) {
+
+    const container = document.getElementById(elementId);
+
+    container.innerHTML = "";
 
     list.forEach(movie => {
-        element.innerHTML += `
-            <div class="movie" onclick='openMovie(${JSON.stringify(movie).replace(/'/g, "&#39;")})'>
-                <img src="${movie.image}" alt="${movie.title}">
-                <h3>${movie.title}</h3>
-                <p>${movie.category}</p>
-            </div>
+
+        const card = document.createElement("div");
+        card.className = "movie";
+
+        card.innerHTML = `
+            <img src="${movie.image}" alt="${movie.title}">
+            <h3>${movie.title}</h3>
+            <p>${movie.category}</p>
         `;
+
+        card.onclick = () => openModal(movie);
+
+        container.appendChild(card);
+
     });
 }
 
-function openMovie(movie) {
-    document.getElementById("modalImage").src = movie.image;
-    document.getElementById("modalTitle").innerText = movie.title;
-    document.getElementById("modalCategory").innerText = movie.category;
-    document.getElementById("modal").style.display = "flex";
+function openModal(movie) {
+
+    selectedMovie = movie;
+
+    document.getElementById("poster").src = movie.image;
+    document.getElementById("movieTitle").innerText = movie.title;
+    document.getElementById("movieCategory").innerText = movie.category;
+
+    document.getElementById("movieModal").style.display = "flex";
+
+}
+
+function showMovie(title) {
+
+    const movie = movies.find(m => m.title === title);
+
+    if (movie) openModal(movie);
+
 }
 
 function closeModal() {
-    document.getElementById("modal").style.display = "none";
+
+    document.getElementById("movieModal").style.display = "none";
+
 }
 
 function searchMovies() {
+
     const value = document.getElementById("search").value.toLowerCase();
 
-    createMovies(
-        movies.filter(m => m.title.toLowerCase().includes(value)),
-        "movieList"
+    const filtered = movies.filter(movie =>
+        movie.title.toLowerCase().includes(value)
     );
-}
 
-function showFeatured() {
-    openMovie(movies[0]);
+    displayMovies(filtered, "movieList");
+
 }
 
 function playMovie() {
+
     alert("Add a licensed video URL to enable movie playback.");
+
 }
 
-createMovies(movies, "movieList");
-createMovies(movies, "popularList");
-createMovies(series, "seriesList");
+displayMovies(movies, "trendingMovies");
+displayMovies(movies, "movieList");
+displayMovies(series, "seriesList");
 
 </script>
 
