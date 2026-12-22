@@ -1,9 +1,10 @@
-FROM eclipse-temurin:21-jre
 
-WORKDIR /app
+FROM tomcat:9.0-jdk21
 
-COPY target/Manjuapp-1.0.war app.war
+RUN rm -rf /usr/local/tomcat/webapps/*
+
+COPY target/*.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080
 
-ENTRYPOINT ["java","-jar","app.war"]
+CMD ["catalina.sh", "run"]
